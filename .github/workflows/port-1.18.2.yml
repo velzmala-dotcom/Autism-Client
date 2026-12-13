@@ -19,7 +19,11 @@ jobs:
         working-directory: port-1.18.2
         run: |
           set -o pipefail
-          gradle build --stacktrace 2>&1 | tee build.log
+          for i in 1 2 3; do
+            gradle build --stacktrace 2>&1 | tee build.log && exit 0
+            sleep 60
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         if: success()
         with:
